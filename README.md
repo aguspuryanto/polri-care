@@ -7,6 +7,7 @@ Starter project untuk prototype layanan aspirasi dan pengaduan masyarakat. **Ini
 - Tailwind CSS
 - Supabase (Auth, PostgreSQL, Storage) — integrasi disiapkan, belum diaktifkan
 - Lucide React
+- Leaflet + OpenStreetMap (peta lokasi)
 
 ## Menjalankan project
 1. Install Node.js versi LTS yang kompatibel dengan Next.js.
@@ -15,32 +16,26 @@ Starter project untuk prototype layanan aspirasi dan pengaduan masyarakat. **Ini
 4. Jalankan: `npm run dev`
 5. Buka `http://localhost:3000`
 
-Tanpa kredensial Supabase, halaman dashboard memakai data contoh lokal.
+Aplikasi memakai data contoh. Laporan yang dibuat hanya tersimpan di localStorage perangkat dan tidak dikirim ke mana pun.
 
 ## Struktur
 ```text
 src/
   app/
-    page.tsx                  # Dashboard warga
-    reports/new/page.tsx      # Form buat laporan
-    reports/[id]/page.tsx     # Detail dan tracking
-    officer/page.tsx          # Antrean petugas
-    globals.css
-    layout.tsx
-  components/
-    app-shell.tsx             # Bingkai mobile, header, tombol 110
-    bottom-nav.tsx
-    report-form.tsx           # Form laporan bertahap
-    section-heading.tsx
-    status-badge.tsx
-    status-track.tsx          # Progres bermotif garis polisi
+    page.tsx                  # Beranda
+    status/page.tsx           # Daftar dan filter status laporan
+    profil/page.tsx           # Profil, riwayat, pengaturan, bantuan
+    reports/new/page.tsx      # Form, review, dan layar sukses
+    reports/[id]/page.tsx     # Tracking dan riwayat tindak lanjut
+    officer/page.tsx          # Antrean petugas (demo)
+  components/                 # Shell mobile, bottom nav, sheet, form, peta, media
   lib/
+    report-store.ts           # Penyimpanan demo di localStorage
+    media.ts                  # Kompres foto dan cek durasi video
     categories.ts
     mock-data.ts
     utils.ts
     supabase/
-      client.ts
-      server.ts
   types/
     report.ts
 supabase/

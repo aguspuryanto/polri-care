@@ -3,47 +3,40 @@ import type { ReportStatus } from "@/types/report";
 export const statusLabels: Record<ReportStatus, string> = {
   submitted: "Terkirim",
   received: "Diterima",
-  verification: "Verifikasi",
+  verification: "Diverifikasi",
   assigned: "Ditugaskan",
-  in_progress: "Dalam tindak lanjut",
-  need_more_info: "Butuh informasi",
-  resolved: "Ditindaklanjuti",
+  in_progress: "Ditindaklanjuti",
+  need_more_info: "Butuh info",
+  resolved: "Selesai",
   closed: "Ditutup",
   rejected: "Ditolak",
   reopened: "Dibuka kembali",
 };
 
+/** Empat tahap yang dilihat pelapor. Status internal yang lebih rinci dipetakan ke sini. */
+export const publicStages = ["Diterima", "Diverifikasi", "Ditindaklanjuti", "Selesai"] as const;
+
+const stageByStatus: Record<ReportStatus, number> = {
+  submitted: 0,
+  received: 0,
+  verification: 1,
+  need_more_info: 1,
+  rejected: 1,
+  assigned: 2,
+  in_progress: 2,
+  reopened: 2,
+  resolved: 3,
+  closed: 3,
+};
+
+export const publicStage = (status: ReportStatus) => stageByStatus[status];
+export const isFinished = (status: ReportStatus) => status === "resolved" || status === "closed";
+export const isActive = (status: ReportStatus) => !isFinished(status) && status !== "rejected";
+
+export function formatDateTime(date: Date) {
+  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
+}
+
 export function cn(...values: Array<string | false | null | undefined>) {
   return values.filter(Boolean).join(" ");
 }
-
-export const statusFlow = [
-  "submitted",
-  "received",
-  "verification",
-  "assigned",
-  "in_progress",
-  "resolved",
-  "closed",
-] as const satisfies readonly ReportStatus[];
-
-/** Posisi laporan pada statusFlow. Status alternatif dipetakan ke tahap tempat status itu terjadi. */
-export function statusStep(status: ReportStatus): number {
-  if (status === "need_more_info" || status === "rejected") return statusFlow.indexOf("verification");
-  if (status === "reopened") return statusFlow.indexOf("in_progress");
-  return statusFlow.indexOf(status);
-}
-
-/** Kalimat status untuk pelapor. Label resmi untuk petugas tetap di statusLabels. */
-export const statusHeadlines: Record<ReportStatus, string> = {
-  submitted: "Laporanmu sudah terkirim",
-  received: "Laporanmu sudah diterima",
-  verification: "Lagi dicek petugas",
-  assigned: "Sudah ada petugasnya",
-  in_progress: "Lagi ditangani petugas",
-  need_more_info: "Petugas butuh info tambahan",
-  resolved: "Sudah ditindaklanjuti",
-  closed: "Laporan selesai",
-  rejected: "Laporan tidak dapat diproses",
-  reopened: "Laporan dibuka kembali",
-};

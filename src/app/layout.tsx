@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Gabarito, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const gabarito = Gabarito({ subsets: ["latin"], display: "swap", variable: "--font-gabarito" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
@@ -11,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f8fafc",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${gabarito.variable} ${jakarta.variable}`}>
+    <html lang="id" className={jakarta.variable}>
       <body>{children}</body>
     </html>
   );

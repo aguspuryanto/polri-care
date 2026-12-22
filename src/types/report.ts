@@ -18,6 +18,12 @@ export type ReportCategory =
   | "Ketertiban Masyarakat"
   | "Lainnya";
 
+export type FollowUp = {
+  at: string;
+  actor: string;
+  note: string;
+};
+
 export type Report = {
   id: string;
   ticketNumber: string;
@@ -27,4 +33,10 @@ export type Report = {
   location: string;
   createdAt: string;
   description: string;
+  /** Terbaru lebih dulu. */
+  followUps: FollowUp[];
+  /** Waktu tiap tahap publik tercapai, urut sesuai publicStages. */
+  stageTimes: string[];
+  attachmentCount?: number;
+  ongoing?: boolean;
 };
