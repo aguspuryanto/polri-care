@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-gabarito), sans-serif;
+}
+
+@theme {
+  --color-ink: #0c1c36;
+  --color-ink-soft: #4d5b73;
+  --color-line: #d9e1ec;
+  --color-sky: #cfe2ff;
+  --color-sky-deep: #a9caff;
+  --color-tape: #ffd21f;
+  --color-alarm: #c8102e;
+  --color-alarm-soft: #ffe5e8;
+  --color-desk: #e9eff8;
+}
+
+:root { color-scheme: light; }
+
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid #2f6fed;
+  outline-offset: 2px;
+}
+
+/* Garis polisi: hanya untuk menandai tahap yang sedang berjalan. */
+.tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-tape) 0 8px,
+    var(--tape-gap, var(--color-ink)) 8px 14px
+  );
+  background-size: 19.8px 100%;
+  animation: tape 1.6s linear infinite;
+}
+
+@keyframes tape {
+  to { background-position-x: 19.8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape { animation: none; }
+}
