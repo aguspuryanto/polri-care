@@ -2,6 +2,9 @@
 
 Starter project untuk prototype layanan aspirasi dan pengaduan masyarakat. **Ini bukan aplikasi resmi Polri** dan belum terhubung ke sistem operasional kepolisian.
 
+## Tampilan
+<img src="screenshots/homepage.png" alt="Beranda POLRI CARE dengan menu layanan, berita, dan navigasi bawah" width="320">
+
 ## Stack
 - Next.js App Router + TypeScript
 - Tailwind CSS
