@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { Disclaimer, PhoneFrame } from "@/components/app-shell";
 import { ReportDetail } from "@/components/report-detail";
 
 export default async function ReportDetailPage({ params, searchParams }: {
@@ -6,5 +6,5 @@ export default async function ReportDetailPage({ params, searchParams }: {
   searchParams: Promise<{ dari?: string | string[] }>;
 }) {
   const [{ id }, { dari }] = await Promise.all([params, searchParams]);
-  return <AppShell title="Status laporan" back={dari === "petugas" ? "/officer" : "/status"}><ReportDetail id={id}/></AppShell>;
+  return <PhoneFrame><ReportDetail id={id} back={dari === "petugas" ? "/officer" : "/status"}/><Disclaimer/></PhoneFrame>;
 }

@@ -1,11 +1,13 @@
 import type { ReportStatus } from "@/types/report";
 
+export const ONBOARDED_COOKIE = "polri-care-mulai";
+
 export const statusLabels: Record<ReportStatus, string> = {
   submitted: "Terkirim",
   received: "Diterima",
   verification: "Diverifikasi",
-  assigned: "Ditugaskan",
-  in_progress: "Ditindaklanjuti",
+  assigned: "Dalam Penanganan",
+  in_progress: "Tindak Lanjut",
   need_more_info: "Butuh info",
   resolved: "Selesai",
   closed: "Ditutup",
@@ -14,7 +16,7 @@ export const statusLabels: Record<ReportStatus, string> = {
 };
 
 /** Empat tahap yang dilihat pelapor. Status internal yang lebih rinci dipetakan ke sini. */
-export const publicStages = ["Diterima", "Diverifikasi", "Ditindaklanjuti", "Selesai"] as const;
+export const publicStages = ["Laporan Diterima", "Dalam Penanganan", "Tindak Lanjut", "Selesai"] as const;
 
 const stageByStatus: Record<ReportStatus, number> = {
   submitted: 0,
@@ -22,7 +24,7 @@ const stageByStatus: Record<ReportStatus, number> = {
   verification: 1,
   need_more_info: 1,
   rejected: 1,
-  assigned: 2,
+  assigned: 1,
   in_progress: 2,
   reopened: 2,
   resolved: 3,

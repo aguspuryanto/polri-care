@@ -4,7 +4,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { cn, isActive, publicStage, publicStages } from "@/lib/utils";
 import type { Report } from "@/types/report";
 
-export const cardClass = "rounded-card bg-white p-4 shadow-soft";
+export const cardClass = "rounded-card border border-line bg-white p-4 shadow-soft";
 
 export function ReportCard({ report, tracking = false }: { report: Report; tracking?: boolean }) {
   const stage = publicStage(report.status);

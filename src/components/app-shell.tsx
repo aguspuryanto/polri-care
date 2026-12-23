@@ -1,19 +1,40 @@
 import Link from "next/link";
-import { ArrowLeft, Phone } from "lucide-react";
+import { ChevronLeft, Phone } from "lucide-react";
 import { BottomNav } from "@/components/bottom-nav";
-import { NotificationBell } from "@/components/notification-bell";
 import { OfflineBanner } from "@/components/offline-banner";
+import { cn } from "@/lib/utils";
 
-export const backButtonClass = "-ml-2 flex size-11 shrink-0 items-center justify-center rounded-full";
+export const iconButtonClass = "flex size-11 shrink-0 items-center justify-center rounded-full";
+
+export function Wordmark({ className }: { className?: string }) {
+  return <span className={cn("font-extrabold tracking-tight", className)}>POLRI <span className="italic">CARE</span></span>;
+}
 
 /** Jalur 110 wajib ada di setiap layar: laporan aplikasi bukan panggilan darurat. */
-export function TopBar({ children, bell = false }: { children: React.ReactNode; bell?: boolean }) {
+export function TopStrip() {
   return (
-    <header className="sticky top-0 z-20 bg-canvas pt-[env(safe-area-inset-top)]">
-      <div className="flex min-h-16 items-center gap-2 px-5">
-        <div className="flex min-w-0 flex-1 items-center gap-1">{children}</div>
-        <a href="tel:110" aria-label="Darurat, telepon 110" className="flex min-h-11 items-center gap-1.5 rounded-full bg-red-100 px-3.5 text-sm font-extrabold text-red-800"><Phone size={15} strokeWidth={2.6}/>110</a>
-        {bell && <NotificationBell/>}
+    <div className="on-dark flex min-h-12 items-center justify-between px-5 text-white">
+      <Link href="/" className="flex min-h-11 items-center"><Wordmark/></Link>
+      <a href="tel:110" aria-label="Darurat, telepon 110" className="flex min-h-11 items-center"><span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-red-700"><Phone size={14} className="fill-current"/>Darurat 110</span></a>
+    </div>
+  );
+}
+
+export function TopBar({ title, back, action, headingRef }: {
+  title: string;
+  /** Tautan tujuan, atau fungsi untuk mundur satu langkah. */
+  back?: string | (() => void);
+  action?: React.ReactNode;
+  headingRef?: React.Ref<HTMLHeadingElement>;
+}) {
+  return (
+    <header className="sticky top-0 z-20 bg-primary pt-[env(safe-area-inset-top)]">
+      <TopStrip/>
+      <div className="grid min-h-14 grid-cols-[2.75rem_1fr_2.75rem] items-center rounded-t-2xl bg-white px-2.5">
+        {typeof back === "string" && <Link href={back} aria-label="Kembali" className={iconButtonClass}><ChevronLeft size={25}/></Link>}
+        {typeof back === "function" && <button type="button" onClick={back} aria-label="Kembali" className={iconButtonClass}><ChevronLeft size={25}/></button>}
+        <h1 ref={headingRef} tabIndex={-1} className="col-start-2 truncate text-center text-lg font-bold outline-none">{title}</h1>
+        {action}
       </div>
       <OfflineBanner/>
     </header>
@@ -21,21 +42,20 @@ export function TopBar({ children, bell = false }: { children: React.ReactNode; 
 }
 
 export function PhoneFrame({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-canvas sm:shadow-xl sm:shadow-primary/10">{children}</div>;
+  return <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-canvas sm:shadow-xl sm:shadow-primary/15">{children}</div>;
 }
 
-export function AppShell({ children, title, back }: { children: React.ReactNode; title?: string; back?: string }) {
+export function Disclaimer() {
+  return <footer className="px-5 pb-5 text-center text-xs leading-5 text-balance text-muted">Prototype independen dengan data contoh. Bukan aplikasi resmi Polri.</footer>;
+}
+
+export function AppShell({ children, title, back, action, nav = false }: { children: React.ReactNode; title: string; back?: string; action?: React.ReactNode; nav?: boolean }) {
   return (
     <PhoneFrame>
-      <TopBar bell>
-        {back && <Link href={back} aria-label="Kembali" className={backButtonClass}><ArrowLeft size={23}/></Link>}
-        {title
-          ? <h1 className="truncate text-xl font-extrabold text-primary">{title}</h1>
-          : <Link href="/" className="text-lg font-extrabold text-primary">POLRI CARE</Link>}
-      </TopBar>
+      <TopBar title={title} back={back} action={action}/>
       <main className="flex-1 px-5 pt-2 pb-6">{children}</main>
-      <footer className="px-5 pb-12 text-xs leading-5 text-muted">Prototype independen dengan data contoh. Bukan aplikasi resmi Polri.</footer>
-      {!back && <BottomNav/>}
+      <Disclaimer/>
+      {nav && <BottomNav/>}
     </PhoneFrame>
   );
 }

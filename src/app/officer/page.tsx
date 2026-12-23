@@ -12,7 +12,7 @@ export default function OfficerPage() {
     { label: "Total", count: mockReports.length },
   ];
   return (
-    <AppShell title="Antrean petugas" back="/profil">
+    <AppShell title="Antrean Petugas" back="/profil">
       <p className="mb-4 rounded-card bg-amber-100 p-4 text-sm leading-6 text-amber-950">Demo dengan laporan contoh. Halaman ini belum dilindungi login dan RBAC, jadi jangan dipakai untuk data operasional.</p>
       <dl className="flex rounded-card bg-primary py-4 text-white">
         {summary.map(({ label, count }) => (

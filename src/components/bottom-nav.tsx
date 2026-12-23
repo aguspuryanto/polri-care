@@ -1,41 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-import { ClipboardList, House, Plus, UserRound, type LucideIcon } from "lucide-react";
-import { CategoryPicker } from "@/components/category-picker";
-import { Sheet } from "@/components/sheet";
+import { usePathname } from "next/navigation";
+import { Bell, FileText, House, UserRound } from "lucide-react";
+import { useUnreadCount } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 
-function Tab({ href, label, icon: Icon }: { href: string; label: string; icon: LucideIcon }) {
-  const active = usePathname() === href;
-  return (
-    <Link href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-13 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold", active ? "text-secondary" : "text-muted")}>
-      <Icon size={22} strokeWidth={active ? 2.5 : 2}/>{label}
-    </Link>
-  );
+const tabs = [
+  { href: "/", label: "Beranda", icon: House, detailed: true },
+  { href: "/status", label: "Laporan", icon: FileText, detailed: true },
+  { href: "/notifikasi", label: "Notifikasi", icon: Bell },
+  { href: "/profil", label: "Profil", icon: UserRound },
+];
+
+export function UnreadBadge({ count }: { count: number }) {
+  if (!count) return null;
+  return <span className="absolute -top-1.5 -right-2 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-danger px-1 text-[0.6875rem] leading-none font-bold text-white"><span className="sr-only">, </span>{count}<span className="sr-only"> belum dibaca</span></span>;
 }
 
 export function BottomNav() {
-  const [open, setOpen] = useState(false);
-  const router = useRouter();
+  const pathname = usePathname();
+  const unread = useUnreadCount();
   return (
-    <>
-      <nav aria-label="Menu utama" className="sticky bottom-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center rounded-t-3xl bg-white px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(11_42_91/0.08)]">
-        <Tab href="/" label="Beranda" icon={House}/>
-        <button type="button" onClick={() => setOpen(true)} className="-mt-9 flex flex-col items-center gap-1 px-3 text-xs font-bold text-primary">
-          <span className="flex size-16 items-center justify-center rounded-full border-4 border-white bg-secondary text-accent shadow-lg shadow-secondary/30 transition active:scale-95"><Plus size={30} strokeWidth={3}/></span>
-          Lapor
-        </button>
-        <div className="flex">
-          <Tab href="/status" label="Status" icon={ClipboardList}/>
-          <Tab href="/profil" label="Profil" icon={UserRound}/>
-        </div>
-      </nav>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Pilih jenis laporan">
-        <CategoryPicker onPick={(category) => { setOpen(false); router.push(`/reports/new?kategori=${encodeURIComponent(category)}`); }}/>
-      </Sheet>
-    </>
+    <nav aria-label="Menu utama" className="sticky bottom-0 z-20 flex border-t border-line bg-white px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+      {tabs.map(({ href, label, icon: Icon, detailed }) => {
+        const active = pathname === href;
+        return (
+          <Link key={href} href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-13 flex-1 flex-col items-center justify-center gap-1 text-xs", active ? "font-bold text-secondary" : "font-medium text-muted")}>
+            <span className="relative"><Icon size={active && detailed ? 27 : 23} className={cn(active && "fill-current", active && detailed && "-m-0.5 stroke-white")}/>{href === "/notifikasi" && <UnreadBadge count={unread}/>}</span>
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

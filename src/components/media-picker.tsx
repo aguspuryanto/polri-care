@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { CircleAlert, LoaderCircle, Play, Plus, X } from "lucide-react";
+import { Camera, CircleAlert, LoaderCircle, Play, X } from "lucide-react";
 import { MAX_FILES, MAX_VIDEO_SECONDS, prepareMedia } from "@/lib/media";
 
 export type Media = { id: number; name: string; video: boolean; state: "preparing" | "ready" | "error"; url?: string; file?: File; error?: string };
@@ -38,11 +38,11 @@ export function MediaPicker({ items, onChange, notice, onNotice }: {
 
   return (
     <fieldset>
-      <legend className="font-semibold">Foto / video</legend>
+      <legend className="font-bold">Lampiran (Opsional)</legend>
       <p className="mt-0.5 text-sm text-muted">Maks {MAX_FILES} file, video {MAX_VIDEO_SECONDS} detik</p>
-      <ul className="mt-2 grid grid-cols-3 gap-2.5">
+      <ul className="mt-2 grid grid-cols-2 gap-2.5">
         {items.map((item) => (
-          <li key={item.id} className="relative aspect-square overflow-hidden rounded-2xl bg-slate-200">
+          <li key={item.id} className="relative aspect-[4/3] overflow-hidden rounded-card bg-slate-200">
             {item.state === "preparing" && <span role="status" className="flex h-full flex-col items-center justify-center gap-1 text-xs font-semibold"><LoaderCircle size={22} className="animate-spin"/>Menyiapkan</span>}
             {item.state === "error" && <span role="alert" className="flex h-full flex-col justify-end gap-1 bg-red-100 p-2.5 text-xs leading-4 font-semibold text-red-800"><CircleAlert size={18}/>{item.error}</span>}
             {item.state === "ready" && (item.video
@@ -53,7 +53,7 @@ export function MediaPicker({ items, onChange, notice, onNotice }: {
           </li>
         ))}
         {items.length < MAX_FILES && (
-          <li><button type="button" onClick={() => input.current?.click()} className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-slate-300 bg-white text-sm font-semibold text-secondary"><Plus size={24}/>Tambah</button></li>
+          <li><button type="button" onClick={() => input.current?.click()} className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-card border-2 border-dashed border-blue-300 bg-tint text-sm leading-5 font-bold text-secondary"><Camera size={28} className="fill-current stroke-tint"/><span>Tambah<br/>Foto/Video</span></button></li>
         )}
       </ul>
       <input ref={input} type="file" accept="image/*,video/*" multiple hidden onChange={(event) => { add([...(event.target.files ?? [])]); event.target.value = ""; }}/>

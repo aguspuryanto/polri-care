@@ -37,6 +37,7 @@ export type Report = {
   followUps: FollowUp[];
   /** Waktu tiap tahap publik tercapai, urut sesuai publicStages. */
   stageTimes: string[];
+  officer?: { name: string; unit: string };
   attachmentCount?: number;
   ongoing?: boolean;
 };

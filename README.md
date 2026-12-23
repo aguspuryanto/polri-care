@@ -22,10 +22,14 @@ Aplikasi memakai data contoh. Laporan yang dibuat hanya tersimpan di localStorag
 ```text
 src/
   app/
-    page.tsx                  # Beranda
+    mulai/page.tsx            # Layar pembuka (tampil sampai "Mulai Sekarang" ditekan)
+    page.tsx                  # Beranda dan menu layanan
+    notifikasi/page.tsx       # Notifikasi dan penanda belum dibaca
+    informasi/page.tsx        # Berita dan informasi kamtibmas (contoh)
+    kontak/page.tsx           # Kontak polisi dan 110
     status/page.tsx           # Daftar dan filter status laporan
-    profil/page.tsx           # Profil, riwayat, pengaturan, bantuan
-    reports/new/page.tsx      # Form, review, dan layar sukses
+    profil/page.tsx           # Profil, pengaturan, bantuan, tentang
+    reports/new/page.tsx      # Kategori, detail, konfirmasi, dan layar sukses
     reports/[id]/page.tsx     # Tracking dan riwayat tindak lanjut
     officer/page.tsx          # Antrean petugas (demo)
   components/                 # Shell mobile, bottom nav, sheet, form, peta, media

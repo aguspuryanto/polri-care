@@ -9,10 +9,10 @@ import type { FollowUp, Report } from "@/types/report";
  * Penyimpanan demo di localStorage perangkat. Ganti dengan Supabase saat backend aktif.
  * Lampiran tidak ikut disimpan, hanya jumlahnya.
  */
-type State = { created: Report[]; extraInfo: Record<string, FollowUp[]>; showSamples: boolean };
+type State = { created: Report[]; extraInfo: Record<string, FollowUp[]>; showSamples: boolean; readIds: string[] };
 
 const KEY = "polri-care-demo";
-const initial: State = { created: [], extraInfo: {}, showSamples: true };
+const initial: State = { created: [], extraInfo: {}, showSamples: true, readIds: [] };
 const listeners = new Set<() => void>();
 let state: State | undefined;
 let reports: Report[] = [];
@@ -64,6 +64,18 @@ export function setShowSamples(showSamples: boolean) {
   update({ ...load(), showSamples });
 }
 
+const noneRead: string[] = [];
+
+export function useReadIds() {
+  return useSyncExternalStore(subscribe, () => load().readIds, () => noneRead);
+}
+
+export function markRead(ids: string[]) {
+  const current = load();
+  const added = ids.filter((id) => !current.readIds.includes(id));
+  if (added.length) update({ ...current, readIds: [...current.readIds, ...added] });
+}
+
 export function clearCreated() {
   update({ ...load(), created: [], extraInfo: {} });
 }
@@ -72,10 +84,12 @@ export function createReport(input: Pick<Report, "title" | "category" | "locatio
   const current = load();
   const now = new Date();
   const at = formatDateTime(now);
+  const prefix = `LC${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const sameDay = [...mockReports, ...current.created].filter((item) => item.ticketNumber.startsWith(prefix)).length;
   const report: Report = {
     ...input,
     id: `demo-${now.getTime()}`,
-    ticketNumber: `PC-${now.getFullYear()}-${String(mockReports.length + current.created.length + 1).padStart(4, "0")}`,
+    ticketNumber: `${prefix}${String(sameDay + 1).padStart(3, "0")}`,
     status: "received",
     createdAt: at,
     stageTimes: [at],

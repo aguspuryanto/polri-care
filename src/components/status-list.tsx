@@ -21,7 +21,7 @@ export function StatusList() {
     <>
       <div role="group" aria-label="Saring laporan" className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none]">
         {filters.map(({ label }, index) => (
-          <button key={label} type="button" aria-pressed={index === selected} onClick={() => setSelected(index)} className={cn("min-h-11 shrink-0 rounded-full px-4 text-sm font-bold", index === selected ? "bg-primary text-white" : "bg-white text-primary shadow-soft")}>{label}</button>
+          <button key={label} type="button" aria-pressed={index === selected} onClick={() => setSelected(index)} className={cn("min-h-11 shrink-0 rounded-full px-4 text-sm font-medium", index === selected ? "bg-secondary text-white" : "bg-tint text-primary")}>{label}</button>
         ))}
       </div>
       {!shown ? <ReportSkeleton/> : shown.length === 0
